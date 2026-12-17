@@ -45,7 +45,7 @@ Every one of these is a decision, not a feature list:
 - **It survives the public.** Leaning on the keyboard, mashing burned cards, pressing keys after the bell — all tested, none of it breaks a match. If nobody patches a bug in 12 seconds it escapes and a new one deals, so the screen never stalls.
 - **Attract loop.** `index.html?demo=1` plays a scripted match through the real rules for an idle screen. It is also how the demo video was recorded — no frame of it is faked.
 - **Any monitor.** A fixed 1280×720 stage scaled to fit, verified at 1920×1080, 1280×720, 1024×600 and portrait with no scrolling or overflow.
-- **Legibility is enforced in tests.** Symptom ≤ 72 characters, broken line ≤ 34, patch label ≤ 34, patch code ≤ 30. A card nobody can read at speed fails CI, not a player.
+- **Legibility is enforced in tests.** Symptom ≤ 72 characters, broken line ≤ 34, patch label ≤ 34, patch code ≤ 30. A card nobody can read at speed fails the test suite, not a player.
 
 ![Result screen with the offline leaderboard](media/04-result.png)
 
