@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch or Perish — a 90-second two-player bug duel</title>
+<meta name="description" content="Two players, one keyboard, 90 seconds. An ability breaks live on screen: slap the right patch first and it fires. Slap the wrong one and your champion pays for it.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="fit"><main id="stage" aria-label="Patch or Perish game">
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen on">
+    <div class="title-mascot left" id="title-pip"></div>
+    <div class="title-mascot right" id="title-bolt"></div>
+    <div class="title-core">
+      <p class="kicker"><span>2 PLAYERS</span><i></i><span>1 KEYBOARD</span><i></i><span>90 SECONDS</span></p>
+      <h1><span class="t-patch">PATCH</span><span class="t-or">or</span><span class="t-perish">PERISH</span></h1>
+      <p class="tagline">An ability breaks, live. Slap the <b>right patch</b> first and it fires.<br>
+      Slap the wrong one and <b>your champion pays for it.</b></p>
+      <div class="how">
+        <div class="how-side p1">
+          <strong>PIP <em>player 1</em></strong>
+          <div class="keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+          <small>left · middle · right card</small>
+        </div>
+        <div class="how-vs">VS</div>
+        <div class="how-side p2">
+          <strong>BOLT <em id="p2-kind">player 2</em></strong>
+          <div class="keys"><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
+          <small>left · middle · right card</small>
+        </div>
+      </div>
+      <p class="start-line"><span id="start-prompt">PRESS <kbd class="wide">SPACE</kbd> TO FIGHT</span></p>
+      <p class="title-foot">
+        <span><kbd>B</kbd> <span id="bot-label">fight the bot</span></span>
+        <span><kbd>L</kbd> leaderboard</span>
+        <span><kbd>M</kbd> sound</span>
+        <span class="nocode">no coding needed</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ MATCH ============ -->
+  <section id="screen-game" class="screen">
+    <header id="hud">
+      <div class="fighter p1">
+        <div class="fighter-top"><strong>PIP</strong><span class="streak" id="streak-0"></span><span class="hp-num" id="hpnum-0">100</span></div>
+        <div class="hpbar"><div class="hpfill" id="hp-0"></div><div class="hpticks"></div></div>
+        <div class="fighter-keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span id="score-0">0 pts</span></div>
+      </div>
+      <div id="clock"><div id="clock-num">90</div><div id="clock-label">SECONDS</div></div>
+      <div class="fighter p2">
+        <div class="fighter-top"><span class="hp-num" id="hpnum-1">100</span><span class="streak" id="streak-1"></span><strong id="p2-name">BOLT</strong></div>
+        <div class="hpbar flip"><div class="hpfill" id="hp-1"></div><div class="hpticks"></div></div>
+        <div class="fighter-keys right"><span id="score-1">0 pts</span><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
+      </div>
+    </header>
+
+    <div id="arena">
+      <div class="champ p1" id="champ-0"><div class="champ-body" id="body-0"></div><div class="shadow"></div><div class="lockbar" id="lock-0"></div></div>
+
+      <article id="bugcard">
+        <div class="tape"></div>
+        <div class="bug-head">
+          <span id="bug-glyph">✹</span>
+          <div><small id="bug-kicker">ABILITY BROKEN · ROUND 1</small><h2 id="bug-ability">FIREBALL</h2></div>
+          <span id="bug-tier">BUG&nbsp;#1</span>
+        </div>
+        <p id="bug-symptom"></p>
+        <div id="bug-code"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><code id="bug-broken"></code></div>
+        <p id="bug-want"></p>
+      </article>
+
+      <div class="champ p2" id="champ-1"><div class="champ-body" id="body-1"></div><div class="shadow"></div><div class="lockbar" id="lock-1"></div></div>
+      <div id="projectile"></div>
+      <div id="fx"></div>
+      <div id="stamp"></div>
+      <div id="countdown"></div>
+    </div>
+
+    <p id="callout">First correct patch fires it.</p>
+    <div id="cards"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-end" class="screen">
+    <div class="end-left">
+      <p class="kicker dark" id="end-kicker">KNOCKOUT</p>
+      <h2 id="end-title">PIP WINS</h2>
+      <p id="end-sub"></p>
+      <div id="end-mascot"></div>
+    </div>
+    <div class="end-right">
+      <div id="end-stats"></div>
+      <div id="name-entry">
+        <label for="name-input">WINNER, SIGN THE BOARD</label>
+        <div class="name-row"><input id="name-input" maxlength="10" autocomplete="off" spellcheck="false" aria-label="Winner name">
+        <span class="name-hint"><kbd class="wide">ENTER</kbd> save</span></div>
+      </div>
+      <div class="board-card">
+        <h3>★ BOOTH LEADERBOARD <small>this machine, offline</small></h3>
+        <ol id="board-list"></ol>
+      </div>
+      <p class="end-foot"><kbd class="wide">SPACE</kbd> rematch &nbsp;·&nbsp; <kbd>T</kbd> title &nbsp;·&nbsp; next pair, step up — reset takes five seconds</p>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD (also ?board for a second monitor) ============ -->
+  <section id="screen-board" class="screen">
+    <p class="kicker dark"><span>PATCH OR PERISH</span></p>
+    <h2 class="board-title">BOOTH<br>LEADERBOARD</h2>
+    <ol id="board-big"></ol>
+    <p class="board-foot" id="board-foot">90 seconds. One keyboard. Beat the top score.</p>
+  </section>
+
+</main></div>
+<script src="js/deck.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
