@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:04,454
+Patch or Perish. Two players, one keyboard, ninety seconds, no tutorial.
+
+2
+00:00:04,454 --> 00:00:09,362
+Round one teaches itself. An ability breaks live: the fireball hits for zero.
+
+3
+00:00:09,362 --> 00:00:14,271
+Three patches appear. Both players race to slap the one that fixes it.
+
+4
+00:00:14,271 --> 00:00:21,445
+Bolt ships the wrong patch, so the bug happens to Bolt. Giant, locked out, and Pip steals the round.
+
+5
+00:00:21,445 --> 00:00:27,109
+A correct patch does not score a point. It fires the ability into your opponent.
+
+6
+00:00:27,109 --> 00:00:29,752
+Speed is damage. Streaks are more damage.
+
+7
+00:00:29,752 --> 00:00:33,528
+Every card is one plain sentence, so non-coders can win.
+
+8
+00:00:33,528 --> 00:00:38,060
+Coders read the code underneath and get there half a second faster.
+
+9
+00:00:38,060 --> 00:00:47,122
+A wrong answer is never a red X. It is duck rain, sleep mode, a moonwalk, while the queue behind you shouts the answer.
+
+10
+00:00:47,122 --> 00:00:52,786
+Difficulty rises with the clock: off-by-one errors, null targets, a clone sharing your health bar.
+
+11
+00:00:52,786 --> 00:00:56,184
+The final fifteen seconds hit fifty percent harder. Knockout.
+
+12
+00:00:56,184 --> 00:01:01,093
+The winner signs an offline leaderboard that can run on a second monitor.
+
+13
+00:01:01,093 --> 00:01:06,379
+No login, no install, no network. Alone? Press B, and the bot fights you.
+
+14
+00:01:06,379 --> 00:01:09,400
+Reset takes five seconds. Next pair, step up.
